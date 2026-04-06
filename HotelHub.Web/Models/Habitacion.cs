@@ -7,16 +7,16 @@ namespace HotelHub.Web.Models
         public int Id { get; set; }
 
         [Required]
-        [StringLength(10)]
-        public string Numero { get; set; }
+        [StringLength(20)]
+        public string Numero { get; set; } = null!;
 
         public int TipoHabitacionId { get; set; }
-        public TipoHabitacion TipoHabitacion { get; set; }
+        public TipoHabitacion? TipoHabitacion { get; set; }
 
         [Required]
-        public string Estado { get; set; } // Ej: "Disponible", "Ocupada", "Mantenimiento"
+        public string Estado { get; set; } = "Disponible";
 
         // Relación con reservas
-        public ICollection<Reserva> Reservas { get; set; }
+        public ICollection<Reserva> Reservas { get; set; } = new List<Reserva>();
     }
 }

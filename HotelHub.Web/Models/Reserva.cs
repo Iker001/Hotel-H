@@ -30,6 +30,6 @@ namespace HotelHub.Web.Models
         public DateTime FechaCreacion { get; set; } = DateTime.UtcNow;
 
         // Relación con pagos
-        public ICollection<Pago> Pagos { get; set; }
+        public ICollection<Pago> Pagos { get; set; } = new List<Pago>();
     }
 }

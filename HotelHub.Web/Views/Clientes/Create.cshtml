@@ -1,0 +1,72 @@
+@model HotelHub.Web.Models.Cliente
+
+@{
+    ViewData["Title"] = "Nuevo Cliente";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card border-0 shadow-lg">
+                <div class="card-header bg-success text-white py-3 border-0">
+                    <h4 class="mb-0 fw-bold"><i class="bi bi-person-plus me-2"></i>Registrar Nuevo Cliente</h4>
+                </div>
+                <div class="card-body p-4">
+                    <form asp-action="Create">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3 small"></div>
+                        
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label asp-for="Nombre" class="form-label fw-bold small text-muted">Nombres</label>
+                                <input asp-for="Nombre" class="form-control border-0 bg-light py-2" placeholder="Ej: Juan" />
+                                <span asp-validation-for="Nombre" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="Apellido" class="form-label fw-bold small text-muted">Apellidos</label>
+                                <input asp-for="Apellido" class="form-control border-0 bg-light py-2" placeholder="Ej: Pérez" />
+                                <span asp-validation-for="Apellido" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="Email" class="form-label fw-bold small text-muted">Email</label>
+                                <div class="input-group">
+                                    <span class="input-group-text border-0 bg-light"><i class="bi bi-envelope"></i></span>
+                                    <input asp-for="Email" class="form-control border-0 bg-light py-2" placeholder="juan.perez@email.com" />
+                                </div>
+                                <span asp-validation-for="Email" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="Telefono" class="form-label fw-bold small text-muted">Teléfono</label>
+                                <div class="input-group">
+                                    <span class="input-group-text border-0 bg-light"><i class="bi bi-phone"></i></span>
+                                    <input asp-for="Telefono" class="form-control border-0 bg-light py-2" placeholder="+506 8888 8888" />
+                                </div>
+                                <span asp-validation-for="Telefono" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-12">
+                                <label asp-for="Direccion" class="form-label fw-bold small text-muted">Dirección Alternativa / Procedencia</label>
+                                <textarea asp-for="Direccion" class="form-control border-0 bg-light py-2" rows="2" placeholder="Ciudad, País"></textarea>
+                                <span asp-validation-for="Direccion" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 d-flex gap-2">
+                            <button type="submit" class="btn btn-success px-4 py-2 shadow-sm rounded-3">
+                                <i class="bi bi-save me-2"></i>Guardar Cliente
+                            </button>
+                            <a asp-action="Index" asp-controller="Dashboard" class="btn btn-outline-secondary px-4 py-2 rounded-3 border-0">
+                                Cancelar
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

@@ -39,6 +39,10 @@ namespace HotelHub.Web.Services
 
         public async Task<Reserva> CrearReservaAsync(Reserva reserva)
         {
+            // PostgreSQL requiere que los DateTime sean UTC para columnas 'timestamp with time zone'
+            reserva.FechaEntrada = DateTime.SpecifyKind(reserva.FechaEntrada, DateTimeKind.Utc);
+            reserva.FechaSalida = DateTime.SpecifyKind(reserva.FechaSalida, DateTimeKind.Utc);
+
             // 1. Validar fechas
             if (reserva.FechaSalida <= reserva.FechaEntrada)
                 throw new Exception("La fecha de salida debe ser posterior a la de entrada.");

@@ -22,11 +22,11 @@ namespace HotelHub.Web.Models
         public string Telefono { get; set; }
 
         [StringLength(200)]
-        public string Direccion { get; set; }
+        public string? Direccion { get; set; }
 
         public DateTime FechaRegistro { get; set; } = DateTime.UtcNow;
 
         // Relación con reservas
-        public ICollection<Reserva> Reservas { get; set; }
+        public ICollection<Reserva> Reservas { get; set; } = new List<Reserva>();
     }
 }

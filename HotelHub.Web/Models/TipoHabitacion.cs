@@ -9,9 +9,9 @@ namespace HotelHub.Web.Models
 
         [Required]
         [StringLength(50)]
-        public string Nombre { get; set; } // Ej: Simple, Doble, Suite
+        public string Nombre { get; set; } = null!; // Ej: Simple, Doble, Suite
 
-        public string Descripcion { get; set; }
+        public string Descripcion { get; set; } = string.Empty;
 
         [Required]
         [Column(TypeName = "decimal(18,2)")]
@@ -21,6 +21,6 @@ namespace HotelHub.Web.Models
         public int Capacidad { get; set; }
 
         // Relación con habitaciones
-        public ICollection<Habitacion> Habitaciones { get; set; }
+        public ICollection<Habitacion> Habitaciones { get; set; } = new List<Habitacion>();
     }
 }

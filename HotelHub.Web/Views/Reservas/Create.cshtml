@@ -1,0 +1,82 @@
+@model HotelHub.Web.Models.Reserva
+
+@{
+    ViewData["Title"] = "Nueva Reserva";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-9">
+            <div class="card border-0 shadow-lg">
+                <div class="card-header bg-primary text-white py-3 border-0 text-center">
+                    <h4 class="mb-0 fw-bold"><i class="bi bi-calendar-check me-2"></i>Nueva Reservación</h4>
+                </div>
+                <div class="card-body p-5">
+                    <form asp-action="Create">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-4 small alert alert-danger border-0"></div>
+                        
+                        <div class="row g-4">
+                            <!-- Selección de Cliente -->
+                            <div class="col-md-6">
+                                <label asp-for="ClienteId" class="form-label fw-bold text-muted small"><i class="bi bi-person me-2"></i>Cliente</label>
+                                <select asp-for="ClienteId" class="form-select border-0 bg-light py-2" asp-items="ViewBag.ClienteId">
+                                    <option value="">-- Seleccionar Cliente --</option>
+                                </select>
+                                <span asp-validation-for="ClienteId" class="text-danger small"></span>
+                                <div class="mt-2 text-end">
+                                    <a asp-controller="Clientes" asp-action="Create" class="text-decoration-none small"><i class="bi bi-plus-circle me-1"></i>Nuevo Cliente</a>
+                                </div>
+                            </div>
+
+                            <!-- Selección de Habitación -->
+                            <div class="col-md-6">
+                                <label asp-for="HabitacionId" class="form-label fw-bold text-muted small"><i class="bi bi-door-closed me-2"></i>Habitación Disponible</label>
+                                <select asp-for="HabitacionId" class="form-select border-0 bg-light py-2" asp-items="ViewBag.HabitacionId">
+                                    <option value="">-- Seleccionar Habitación --</option>
+                                </select>
+                                <span asp-validation-for="HabitacionId" class="text-danger small"></span>
+                            </div>
+
+                            <!-- Fechas -->
+                            <div class="col-md-6">
+                                <label asp-for="FechaEntrada" class="form-label fw-bold text-muted small"><i class="bi bi-calendar-event me-2"></i>Fecha de Entrada</label>
+                                <input asp-for="FechaEntrada" class="form-control border-0 bg-light py-2" type="date" value="@DateTime.Now.ToString("yyyy-MM-dd")" />
+                                <span asp-validation-for="FechaEntrada" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="FechaSalida" class="form-label fw-bold text-muted small"><i class="bi bi-calendar-range me-2"></i>Fecha de Salida</label>
+                                <input asp-for="FechaSalida" class="form-control border-0 bg-light py-2" type="date" value="@DateTime.Now.AddDays(1).ToString("yyyy-MM-dd")" />
+                                <span asp-validation-for="FechaSalida" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="bg-light p-4 rounded-3 mt-5 shadow-sm border-start border-primary border-4">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="mb-0 text-muted small text-uppercase fw-bold">Importante</h6>
+                                    <p class="mb-0 small text-muted fst-italic">El total se calculará basado en el precio base del tipo de habitación seleccionado.</p>
+                                </div>
+                                <div class="text-end">
+                                    <button type="submit" class="btn btn-primary btn-lg px-5 py-2 shadow rounded-pill">
+                                        <i class="bi bi-check2-circle me-2"></i>Confirmar Reserva
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="text-center mt-3">
+                            <a asp-action="Index" asp-controller="Dashboard" class="text-muted text-decoration-none small">
+                                <i class="bi bi-arrow-left me-1"></i>Volver al Dashboard
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

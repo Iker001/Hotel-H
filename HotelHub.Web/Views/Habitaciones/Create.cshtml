@@ -1,0 +1,59 @@
+@model HotelHub.Web.Models.Habitacion
+
+@{
+    ViewData["Title"] = "Agregar Habitación";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card border-0 shadow-lg">
+                <div class="card-header bg-primary text-white py-3 border-0 text-center">
+                    <h4 class="mb-0 fw-bold"><i class="bi bi-door-open me-2"></i>Nueva Habitación</h4>
+                </div>
+                <div class="card-body p-4">
+                    <form asp-action="Create">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3 small"></div>
+                        
+                        <div class="mb-4 text-center">
+                             <div class="btn-group w-100" role="group">
+                                <input type="radio" asp-for="Estado" value="Disponible" class="btn-check" id="est1" checked>
+                                <label class="btn btn-outline-success border-0 bg-light" for="est1">Disponible</label>
+
+                                <input type="radio" asp-for="Estado" value="Mantenimiento" class="btn-check" id="est2">
+                                <label class="btn btn-outline-warning border-0 bg-light" for="est2">Mantenimiento</label>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Numero" class="form-label fw-bold small text-muted">Número de Habitación</label>
+                            <input asp-for="Numero" class="form-control form-control-lg border-0 bg-light" placeholder="Ej: 301" />
+                            <span asp-validation-for="Numero" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="TipoHabitacionId" class="form-label fw-bold small text-muted">Tipo de Habitación</label>
+                            <select asp-for="TipoHabitacionId" class="form-select border-0 bg-light py-2" asp-items="ViewBag.TipoHabitacionId">
+                                <option value="">-- Seleccionar --</option>
+                            </select>
+                            <span asp-validation-for="TipoHabitacionId" class="text-danger small"></span>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg shadow-sm">
+                                <i class="bi bi-plus-circle me-2"></i>Crear Habitación
+                            </button>
+                            <a asp-action="Index" class="btn btn-link text-muted text-decoration-none small mt-2">
+                                Volver al listado
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

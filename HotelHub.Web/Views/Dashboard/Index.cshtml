@@ -108,15 +108,15 @@
                 </div>
                 <div class="card-body">
                     <div class="d-grid gap-3">
-                        <button class="btn btn-outline-primary text-start py-3 px-4 shadow-sm border-0 bg-light rounded-3 transition-hover">
+                        <a asp-controller="Reservas" asp-action="Create" class="btn btn-outline-primary text-start py-3 px-4 shadow-sm border-0 bg-light rounded-3 transition-hover shadow-hover">
                             <i class="bi bi-plus-circle me-3"></i>Nueva Reserva
-                        </button>
-                        <button class="btn btn-outline-success text-start py-3 px-4 shadow-sm border-0 bg-light rounded-3 transition-hover">
+                        </a>
+                        <a asp-controller="Clientes" asp-action="Create" class="btn btn-outline-success text-start py-3 px-4 shadow-sm border-0 bg-light rounded-3 transition-hover shadow-hover">
                             <i class="bi bi-person-plus me-3"></i>Registrar Cliente
-                        </button>
-                        <button class="btn btn-outline-secondary text-start py-3 px-4 shadow-sm border-0 bg-light rounded-3 transition-hover">
+                        </a>
+                        <a asp-controller="Habitaciones" asp-action="Index" class="btn btn-outline-secondary text-start py-3 px-4 shadow-sm border-0 bg-light rounded-3 transition-hover shadow-hover">
                             <i class="bi bi-door-closed me-3"></i>Gestionar Habitaciones
-                        </button>
+                        </a>
                     </div>
                 </div>
             </div>
@@ -126,11 +126,12 @@
 
 <style>
     .op-7 { opacity: 0.7; }
-    .transition-hover { transition: all 0.2s ease; border-left: 4px solid transparent !important; }
+    .transition-hover { transition: all 0.3s ease; border-left: 5px solid transparent !important; color: #444 !important; }
     .transition-hover:hover { 
-        transform: translateX(5px); 
-        background-color: #fff !important; 
-        box-shadow: 0 .5rem 1rem rgba(0,0,0,.15) !important;
+        transform: translateX(8px); 
+        background-color: #f8f9fa !important; 
+        box-shadow: 0 .5rem 1rem rgba(0,0,0,.1) !important;
         border-left-color: #0d6efd !important;
+        color: #0d6efd !important;
     }
 </style>
